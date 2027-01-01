@@ -84,7 +84,7 @@ Quiero colorear mi web y ya tengo este azul: #0F6F8C
 | **Distribución Colorea** | La paleta de la marca, de 6 colores, que gira con tu color. |
 | **63 ternas con nombre** | Míralas por familia o por categoría de contraste, con tu color o tal como están guardadas. |
 | **Tarjeta de muestra** | Marca, titular, botones, gráfica, interruptores y formulario, pintados con tu paleta. |
-| **Control de contraste** | ✓ o ! en cada paleta, para saber si el acento se ve. |
+| **Control de contraste** | ✓ en cada paleta, o un aviso rojo que explica qué se lee mal y por qué. |
 | **Filtros** | Fondo claro u oscuro, y colores que no quieres ver. |
 
 ## Cómo funciona

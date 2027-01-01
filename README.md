@@ -84,7 +84,7 @@ I want to color my website, and I already have this blue: #0F6F8C
 | **Colorea distribution** | The 6 color brand palette, rotating with your color. |
 | **63 named trios** | Browse them by family or by contrast category, on your color or as saved. |
 | **Live sample card** | Brand, headline, buttons, chart, toggles and a form, painted with your palette. |
-| **Contrast check** | ✓ or ! on every palette, so you know if the accent reads. |
+| **Contrast check** | ✓ on every palette, or a red warning that explains what is hard to read and why. |
 | **Filters** | Light or dark background, and colors you never want to see. |
 
 ## How it works

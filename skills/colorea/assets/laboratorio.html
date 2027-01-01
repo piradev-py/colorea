@@ -18,6 +18,8 @@
 #gal .it[aria-pressed="true"]{outline:2px solid var(--color-text-primary)}
 #gal .bar{display:flex;height:36px}#gal .nm{padding:6px 8px;display:flex;justify-content:space-between;gap:4px;font-size:12px}
 #info{color:var(--color-text-secondary);margin-bottom:8px;line-height:1.5}
+#warn{background:#C81E1E;color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:10px;line-height:1.5;font-size:14px}#warn b{display:block;font-size:16px}#warn ul{margin:6px 0;padding-left:18px}
+#gal .bad{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;background:#C81E1E;color:#fff;font-weight:700;text-align:center;line-height:18px}
 #st{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;padding:16px;background:var(--bg);color:var(--tx);font-family:'Jost',var(--font-sans);font-weight:300}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 #st .g{background:var(--gl);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.26),0 4px 12px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.28)}
@@ -42,7 +44,7 @@
 <div class="top"><div id="wh"><canvas id="cv" width="400" height="400"></canvas><svg id="ov" viewBox="0 0 200 200" overflow="visible"></svg></div>
 <div class="ctl"><label>HEX <input type="text" id="hex" maxlength="7"></label><label>S <input type="range" id="rs" min="0" max="100"><span id="vs"></span></label><label>B <input type="range" id="rb" min="0" max="100"><span id="vb"></span></label></div></div>
 <div class="r" id="nn"><span class="lb">Colores</span></div><div class="r" id="bgm"><span class="lb">Fondo</span></div><div class="r" id="ex"><span class="lb">Sin</span></div><div class="r" id="op"><span class="lb">Extra</span></div>
-<div id="gal"></div><div id="info"></div>
+<div id="gal"></div><div id="info"></div><div id="warn" role="status" hidden></div>
 <div id="st"><canvas id="gl"></canvas>
 <div class="g nav"><span class="ser" id="mk" style="font-size:18px;letter-spacing:.12em"></span><span class="cap"><u>Inicio</u></span></div>
 <div class="g hero"><div id="tags"></div><h2 class="ser" id="ti"></h2><p id="de"></p><span class="btn b1">Empezar</span><span class="btn b2">Descubrir</span></div>
@@ -93,12 +95,12 @@ const NOMBRES=[["Crema, marino y ámbar","Cream, navy and amber"],["Grafito y me
 const FAM={N:'Un color con neutros',M:'Neutros con metal',V:'Colores vecinos',O:'Opuestos'},CAT={A:'Acento sobre apoyo',B:'Fondo tranquilo',C:'Los tres se distinguen',D:'Apoyo y acento compiten'};
 let view='f',fam='N',kat='A',own=true;
 const PCT={3:[60,30,10],4:[60,25,10,5],5:[55,23,11,7,4],6:[55,18,10,8,5,4]},ROL=['Fondo','Principal','Acento','Apoyo','Extra','Detalle'];
-function build([name,e]){if(name==='Colorea'){const bg=dark?'#171321':'#FFFDFB',p=hx(H,S,B),cols=[bg,p,...e];return{name,cols,text:dark?'#FFFDFB':'#171321',ok:cr(e[0],bg)>=3||cr(e[0],p)>=3}}if(FIG.includes(name)){const bg=hx(H,S,B),cols=[bg,...e],text=name===BRW&&cr(bg,e[1])>=3?e[1]:cr(bg,'#000000')>=cr(bg,'#FFFFFF')?'#000000':'#FFFFFF';return{name,cols,text,ok:cr(cols[2],bg)>=3||cr(cols[2],cols[1])>=3}}const fib=name==='Fibonacci';let bg=dark?hx(H,Math.min(S,.6),.13):hx(H,Math.min(S,.05),1),p=hx(H,S,B);
+function build([name,e]){if(name==='Colorea'){const bg=dark?'#171321':'#FFFDFB',p=hx(H,S,B),cols=[bg,p,...e];return{name,cols,text:dark?'#FFFDFB':'#171321'}}if(FIG.includes(name)){const bg=hx(H,S,B),cols=[bg,...e],text=name===BRW&&cr(bg,e[1])>=3?e[1]:cr(bg,'#000000')>=cr(bg,'#FFFFFF')?'#000000':'#FFFFFF';return{name,cols,text}}const fib=name==='Fibonacci';let bg=dark?hx(H,Math.min(S,.6),.13):hx(H,Math.min(S,.05),1),p=hx(H,S,B);
 if(fib){p=hx(H,.55,.89);if(!dark)bg=hx(H,.05,1)}
 const ink=fib?hx(H,.89,.55):hx(H,Math.min(S,.85),.2),text=cr(bg,'#FFFFFF')>cr(bg,ink)?'#FFFFFF':ink;
 const cols=[bg,p,...e].slice(0,N);while(cols.length<N)cols.push(hx(H,S*.45,.9));
-const a=cols[2];return{name,cols,text,ok:cr(a,p)>=3||cr(a,bg)>=3}}
-function terna([n,f,c,x]){const cols=[0,6,12].map(i=>'#'+x.slice(i,i+6)),[bg,p,a]=cols;return{name:'Terna '+n,f,c,cols,text:cr(bg,p)>=4.5?p:on(bg),ok:cr(a,p)>=3||cr(a,bg)>=3}}
+const a=cols[2];return{name,cols,text}}
+function terna([n,f,c,x]){const cols=[0,6,12].map(i=>'#'+x.slice(i,i+6)),[bg,p,a]=cols;return{name:'Terna '+n,f,c,cols,text:cr(bg,p)>=4.5?p:on(bg)}}
 // Ternas sobre el color base: posición según la familia (sección 4b del análisis)
 const croma=c=>{const v=rgb(c);return Math.max(...v)-Math.min(...v)};
 const catOf=([a,b,c])=>{const p=cr(a,b),q=cr(a,c),r=cr(b,c);return p>=3&&q>=3&&r>=3?'C':p>=4.5&&q<3&&r>=3?'A':p<3&&q>=4.5?'B':r<3&&p>=3?'D':'–'};
@@ -109,7 +111,7 @@ else{pos=neutro?(Math.abs(lum(cols[0])-y)<=Math.abs(lum(cols[1])-y)?0:1):f==='N'
 if(!neutro){const ref=croma(cols[pos])>=.15?cols[pos]:cols.reduce((m,c)=>croma(c)>croma(m)?c:m),d=H-hsv(ref)[0];
 cols=cols.map((c,i)=>{if(croma(c)<.15)return c;const[h,s,v]=hsv(c);return f==='N'?hx(H,Math.min(S,.1),v):f==='O'?hx(H+((pos===2?i!==2:i===2)?180:0),s,v):hx(h+d,s,v)})}
 cols[pos]=base}
-const[bg,p,a]=cols;return{...q,cols,pos,c:catOf(cols),text:cr(bg,p)>=4.5?p:on(bg),ok:cr(a,p)>=3||cr(a,bg)>=3}}
+const[bg,p,a]=cols;return{...q,cols,pos,c:catOf(cols),text:cr(bg,p)>=4.5?p:on(bg)}}
 const banned=c=>{const[h,s,v]=hsv(c);if(s<.18||v<.2)return false;return Object.keys(ban).some(k=>{if(!ban[k])return false;const[a,b]=BAN[k];return a<b?h>=a&&h<b:h>=a||h<b})};
 function chip(id,label,isOn,fn,show){const e=document.createElement('span');e.className='ch';e.textContent=t(label);e.tabIndex=0;e.setAttribute('role','button');e._on=isOn;e._show=show;e.onclick=()=>{fn();draw()};$(id).appendChild(e)}
 [3,4,5,6].forEach(n=>chip('nn',n,()=>N===n,()=>N=n));
@@ -121,6 +123,12 @@ Object.entries(FAM).forEach(([k,l])=>chip('gr',l,()=>fam===k,()=>fam=k,()=>view=
 Object.entries(CAT).forEach(([k,l])=>chip('gr',k+' · '+t(l),()=>kat===k,()=>kat=k,()=>view==='cat'));
 [['Mi color',true],['Originales',false]].forEach(([l,k])=>chip('md',l,()=>own===k,()=>own=k));
 const pickSel=()=>list.find(x=>x.name===sel)||list[0];
+// why a palette does not work: [] means it is fine
+function problems({cols,text}){const[bg,p,a]=cols,out=[],n=v=>(Math.floor(v*10)/10).toFixed(1).replace('.',L(',','.'))+':1';
+const tb=cr(text,bg),ab=cr(a,bg),ap=cr(a,p);
+if(tb<4.5)out.push(L(`El texto (${text}) sobre el fondo (${bg}) se lee mal: contraste ${n(tb)}, y necesita al menos 4,5:1.`,`Text (${text}) on the background (${bg}) is hard to read: contrast ${n(tb)}, it needs at least 4.5:1.`));
+if(ab<3&&ap<3)out.push(L(`El acento (${a}) se confunde con los demás: ${n(ab)} sobre el fondo y ${n(ap)} sobre el principal. Necesita 3:1 con alguno para que botones e iconos destaquen.`,`The accent (${a}) blends in: ${n(ab)} on the background and ${n(ap)} on the primary. It needs 3:1 with one of them so buttons and icons stand out.`));
+return out}
 function draw(){const tm=N===3&&view!=='f';
 const all=tm?TERNAS.map(own?adapta:terna).filter(q=>view==='fam'?q.f===fam:q.c===kat):formulas().filter(f=>N===6?f[0]==='Colorea':f[0]!=='Colorea'&&(!FIG.includes(f[0])||N===4)).map(build);
 list=all.filter(q=>!(tm?q.cols.filter((c,i)=>i!==q.pos):q.cols.slice(FIG.includes(q.name)||q.name==='Colorea'?1:2)).some(banned));
@@ -130,16 +138,18 @@ for(const i of ['bgm','op'])$(i).style.display=tm?'none':'';
 document.querySelector('#c3 .top').style.display=tm&&!own?'none':'';
 const q=pickSel(),hidden=all.filter(x=>!list.includes(x)).map(x=>x.name);
 document.querySelectorAll('#c3 .r .ch').forEach(e=>e.setAttribute('aria-pressed',e._on()));
-$('gal').innerHTML=list.map(x=>`<div class="it" role="button" tabindex="0" data-n="${x.name}" aria-pressed="${x===q}"><div class="bar">${x.cols.map((c,j)=>`<span style="flex:${PCT[N][j]};background:${c}"></span>`).join('')}</div><div class="nm"><span>${full(x.name)}${tm?' · '+(view==='fam'?x.c:x.f):''}</span><span>${x.ok?'✓':'!'}</span></div></div>`).join('');
+$('gal').innerHTML=list.map(x=>`<div class="it" role="button" tabindex="0" data-n="${x.name}" aria-pressed="${x===q}"><div class="bar">${x.cols.map((c,j)=>`<span style="flex:${PCT[N][j]};background:${c}"></span>`).join('')}</div><div class="nm"><span>${full(x.name)}${tm?' · '+(view==='fam'?x.c:x.f):''}</span>${problems(x).length?`<span class="bad" title="${problems(x).join(' ')}">!</span>`:'<span>✓</span>'}</div></div>`).join('');
 $('st').style.display=q?'':'none';$('use').style.setProperty('display',q?'block':'none','important');
 const fib=q&&q.name==='Fibonacci',s=fib?(prin()?.55:.89):S,v=fib?(prin()?.89:.55):B;
 $('rs').value=Math.round(s*100);$('rb').value=Math.round(v*100);$('vs').textContent=Math.round(s*100);$('vb').textContent=Math.round(v*100);$('rs').disabled=$('rb').disabled=!!fib;
 if(document.activeElement!==$('hex'))$('hex').value=hx(H,S,B);
-const leg=L('✓ el acento se ve bien, ! contrasta poco.','✓ the accent reads well, ! low contrast.'),hid=L(' Ocultas por tus filtros: ',' Hidden by your filters: ');
+const leg=L('✓ se lee bien, ! en rojo: tiene un problema de legibilidad.','✓ reads well, red !: has a legibility problem.'),hid=L(' Ocultas por tus filtros: ',' Hidden by your filters: ');
 $('info').textContent=leg+(hidden.length?hid+hidden.map(t).join(', ')+'.':'')+(fib?L(' Tu color entra como ',' Your color is used as the ')+(prin()?L('principal','primary color'):L('color de textos','text color'))+'.':'');
 if(tm)$('info').textContent=(view==='fam'?t(FAM[fam])+L('. La letra es la categoría de contraste. ','. The letter is the contrast category. '):t(CAT[kat])+L('. La letra es la familia (N, M, V u O). ','. The letter is the family (N, M, V or O). '))+leg+(hidden.length?hid+hidden.length+'.':'');
 if(tm&&own&&q)$('info').textContent+=q.pos===null?L(' En metal, tu color solo tiñe los neutros.',' With metal, your color only tints the neutrals.'):L(` En la ${q.name.toLowerCase()}, tu color va al ${PCT[3][q.pos]} %.`,` In ${nm(q.name).toLowerCase()}, your color takes the ${PCT[3][q.pos]}% share.`);
 if(!list.length)$('gal').textContent=L('No hay ternas de este grupo con estos filtros y este color.','No trios in this group match these filters and this color.'),$('roles').innerHTML='';
+const bad=q?problems(q):[];$('warn').hidden=!bad.length;
+if(bad.length)$('warn').innerHTML=`<b>⚠ ${L('Esta combinación no funciona bien','This combination does not work well')}</b><ul>${bad.map(m=>`<li>${m}</li>`).join('')}</ul>${L('Prueba otra paleta con ✓, cambia el brillo (B) o alterna el fondo claro u oscuro.','Try another palette with ✓, change the brightness (B) or switch between light and dark background.')}`;
 if(!tm||own)wheel(q);if(q){paintCard(q);const u=$('use').style;u.setProperty('background',q.cols[1],'important');u.setProperty('color',on(q.cols[1]),'important')}}
 function wheel(q){const xy=([x,y])=>[100+100*x,100-100*y],pt=c=>{const[h,s]=hsv(c),a=h*Math.PI/180;return xy([s*Math.cos(a),s*Math.sin(a)])},n=q&&POLY[q.name],fan=q&&q.name===ABN;
 const dot=(p,r,f)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${f}" stroke="#fff" stroke-width="2.5" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"/>`;
