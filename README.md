@@ -4,6 +4,10 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Claude-Skill-8A63D2" alt="Claude Skill">
+  <img src="https://img.shields.io/badge/Codex-compatible-111827" alt="Codex">
+  <img src="https://img.shields.io/badge/Gemini_CLI-compatible-4285F4" alt="Gemini CLI">
+  <img src="https://img.shields.io/badge/Cursor-compatible-000000" alt="Cursor">
+  <img src="https://img.shields.io/badge/GitHub_Copilot-compatible-24292F" alt="GitHub Copilot">
   <img src="https://img.shields.io/badge/Claude_Code-compatible-D97757?logo=anthropic&logoColor=white" alt="Claude Code compatible">
   <img src="https://img.shields.io/badge/language-EN_%7C_ES-1E40AF" alt="English and Spanish">
   <img src="https://img.shields.io/badge/release-v1.1.0-111827" alt="v1.1.0">
@@ -21,6 +25,19 @@
 ## Try it on the web
 
 No install: open **[piradev-py.github.io/colorea/](https://piradev-py.github.io/colorea/)**, pick your palette and press **Copy palette and code**. You get the HEX values and CSS variables, ready for your project or any AI chat.
+
+## Compatible agents
+
+| Agent | How it shows the tool | Install |
+| --- | --- | --- |
+| Claude (web and desktop) | Inside the chat | ZIP from Releases |
+| Claude Code | In your browser | Plugin, one line |
+| Codex CLI | In your browser | `~/.agents/skills/` |
+| Gemini CLI | In your browser | `~/.agents/skills/` |
+| Cursor | In your browser | `~/.agents/skills/` |
+| GitHub Copilot | In your browser | `~/.agents/skills/` |
+
+It follows the open `SKILL.md` format, so other agents that read skills should work too. Outside Claude it has not been tested yet: if something fails, open an issue. With any other AI chat, use the [web version](https://piradev-py.github.io/colorea/) and paste the palette.
 
 ## Install
 
