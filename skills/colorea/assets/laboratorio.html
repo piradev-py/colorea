@@ -1,0 +1,184 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400-italic.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css');
+:where(:root){--font-sans:system-ui,sans-serif;--color-text-primary:#1b1b1b;--color-text-secondary:#666;--color-background-primary:#fff;--color-border-secondary:#0004;--color-border-tertiary:#0002}
+@media(prefers-color-scheme:dark){:where(:root){--color-text-primary:#eee;--color-text-secondary:#aaa;--color-background-primary:#1c1c1c;--color-border-secondary:#fff5;--color-border-tertiary:#fff2}}
+#c3{font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary)}
+#c3 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:12px}
+#wh{position:relative;width:200px;height:200px;touch-action:none;cursor:crosshair}#wh canvas,#wh svg{position:absolute;inset:0;width:200px;height:200px}
+#c3 .ctl{flex:1;min-width:180px}#c3 label{display:flex;gap:8px;align-items:center;margin:8px 0}#c3 label input{flex:1;min-width:0}
+#c3 .r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}#c3 .lb{width:76px;color:var(--color-text-secondary)}
+#c3 .ch{padding:6px 12px;border-radius:99px;border:0.5px solid var(--color-border-secondary);cursor:pointer;user-select:none}
+#c3 .ch[aria-pressed="true"]{background:var(--color-text-primary);color:var(--color-background-primary)}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0 8px}
+#gal .it{border:0.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden;cursor:pointer}
+#gal .it[aria-pressed="true"]{outline:2px solid var(--color-text-primary)}
+#gal .bar{display:flex;height:36px}#gal .nm{padding:6px 8px;display:flex;justify-content:space-between;gap:4px;font-size:12px}
+#info{color:var(--color-text-secondary);margin-bottom:8px;line-height:1.5}
+#st{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;padding:16px;background:var(--bg);color:var(--tx);font-family:'Jost',var(--font-sans);font-weight:300}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#st .g{background:var(--gl);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.26),0 4px 12px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.28)}
+#st .ser{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:400}#st .cap{font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+#st .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:99px}
+#st .nav u{text-decoration:none;border-bottom:2px solid var(--a);padding-bottom:3px}
+#st .hero{margin-top:64px;padding:24px}#st .tag{display:inline-block;margin:0 8px 8px 0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border-radius:99px;font-weight:500}
+#st h2{font-size:38px;line-height:1.05;margin:12px 0 8px;color:var(--tx)}#st p{font-size:15px;line-height:1.6;margin:0 0 16px}
+#st .btn{display:inline-block;padding:12px 20px;border-radius:99px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin:0 8px 8px 0}
+#st .b1{background:var(--a);color:var(--ob);box-shadow:0 12px 28px var(--ag)}#st .b2{border:1.5px solid var(--tx)}
+#st .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}#st .pn{padding:16px}
+#bars{display:flex;align-items:flex-end;gap:8px;height:80px;margin-top:12px}#bars i{flex:1;border-radius:6px 6px 2px 2px}
+#st .li{display:flex;align-items:center;gap:10px;margin-top:12px}#st .li i{width:32px;height:32px;border-radius:10px}#st .li span{flex:1}
+#st .li .tg{position:relative;flex:none;width:44px;height:24px;border-radius:99px;background:var(--off);cursor:pointer}#st .li .tg:after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .2s}
+#st .li .tg[aria-pressed="true"]{background:var(--a)}#st .li .tg[aria-pressed="true"]:after{transform:translateX(20px)}
+#st .news{padding:20px}#st .news input{width:100%;box-sizing:border-box;height:44px !important;margin:12px 0;padding:0 16px !important;border:0 !important;border-radius:99px !important;background:#FFFFFF !important;color:#222222 !important;color-scheme:light}
+#roles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#roles .sw{flex:1;min-width:88px;border:0.5px solid var(--color-border-tertiary);border-radius:8px;overflow:hidden;cursor:pointer;text-align:center;font-size:11px;padding-bottom:4px}#roles i{display:block;height:28px;margin-bottom:4px}
+#c3 #use{display:block !important;box-sizing:border-box;width:100%;margin:16px 0 4px;padding:20px 16px !important;border:2px solid var(--color-text-primary) !important;border-radius:16px !important;font-size:19px !important;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+</style>
+<div id="c3">
+<div class="r" id="vw"><span class="lb">Ver</span></div><div class="r" id="md"><span class="lb">Base</span></div><div class="r" id="gr"><span class="lb">Grupo</span></div>
+<div class="top"><div id="wh"><canvas id="cv" width="400" height="400"></canvas><svg id="ov" viewBox="0 0 200 200" overflow="visible"></svg></div>
+<div class="ctl"><label>HEX <input type="text" id="hex" maxlength="7"></label><label>S <input type="range" id="rs" min="0" max="100"><span id="vs"></span></label><label>B <input type="range" id="rb" min="0" max="100"><span id="vb"></span></label></div></div>
+<div class="r" id="nn"><span class="lb">Colores</span></div><div class="r" id="bgm"><span class="lb">Fondo</span></div><div class="r" id="ex"><span class="lb">Sin</span></div><div class="r" id="op"><span class="lb">Extra</span></div>
+<div id="gal"></div><div id="info"></div>
+<div id="st"><canvas id="gl"></canvas>
+<div class="g nav"><span class="ser" id="mk" style="font-size:18px;letter-spacing:.12em"></span><span class="cap"><u>Inicio</u></span></div>
+<div class="g hero"><div id="tags"></div><h2 class="ser" id="ti"></h2><p id="de"></p><span class="btn b1">Empezar</span><span class="btn b2">Descubrir</span></div>
+<div class="grid"><div class="g pn"><span class="cap">Actividad</span><div id="bars"></div></div>
+<div class="g pn"><span class="cap">Ajustes</span><div class="li"><i style="background:var(--p)"></i><span>Avisos</span><span class="tg" role="button" tabindex="0" aria-label="Avisos" aria-pressed="true"></span></div><div class="li"><i style="background:var(--a)"></i><span>Resumen</span><span class="tg" role="button" tabindex="0" aria-label="Resumen" aria-pressed="false"></span></div></div></div>
+<div class="g news"><span class="ser" style="font-size:22px">Mantente al día</span><input type="email" placeholder="Tu correo" aria-label="Correo de ejemplo"><span class="btn b1">Suscribirme</span></div></div>
+<div id="roles"></div>
+<span id="use" role="button" tabindex="0" style="cursor:pointer;user-select:none">Usar esta paleta ↗</span>
+</div>
+<script>
+// CONFIGURACIÓN / CONFIG: lo único que se cambia antes de mostrarlo. idioma: 'es', 'en' o '' (el del navegador)
+const CFG={color:'#0F6F8C',colores:3,fondoOscuro:false,sin:[],metodo:'Vecinos del opuesto',marca:'',titulo:'',texto:'',idioma:''};
+const $=i=>document.getElementById(i);
+let H,S,B,N=CFG.colores,dark=CFG.fondoOscuro,hi=false,sel=CFG.metodo,list=[],U=null,ban=Object.fromEntries(CFG.sin.map(k=>[k,true]));
+const EN=!(CFG.idioma||navigator.language||'es').toLowerCase().startsWith('es');
+const DIC={Ver:'View',Base:'Base',Grupo:'Group',Colores:'Colors',Fondo:'Background',Sin:'Exclude',Extra:'Extra',Inicio:'Home',Empezar:'Start',Descubrir:'Discover',Actividad:'Activity',Ajustes:'Settings',Avisos:'Alerts',Resumen:'Digest','Mantente al día':'Stay up to date','Tu correo':'Your email','Correo de ejemplo':'Sample email',Suscribirme:'Subscribe','Usar esta paleta ↗':'Use this palette ↗',
+Verde:'Green',Rosa:'Pink',Naranja:'Orange',Amarillo:'Yellow',Azul:'Blue',Rojo:'Red',Claro:'Light',Oscuro:'Dark','Resaltar acento (Fibonacci)':'Boost accent (Fibonacci)','Fórmulas':'Formulas','Ternas por familia':'Trios by family','Ternas por categoría':'Trios by category','Mi color':'My color',Originales:'Originals',
+'Un solo color':'Single color','Con metal':'With metal',Vecinos:'Analogous',Opuesto:'Complementary','Vecinos del opuesto':'Split complementary','Triángulo':'Triangle',Cuadrado:'Square','Pentágono':'Pentagon',Suma:'Sum','Abanico con negro':'Fan with black','Terracota y bosque':'Terracotta and forest','Áureo 1':'Golden 1','Áureo 2':'Golden 2',
+'Un color con neutros':'One color with neutrals','Neutros con metal':'Neutrals with metal','Colores vecinos':'Analogous colors',Opuestos:'Complementary colors','Acento sobre apoyo':'Accent on support','Fondo tranquilo':'Calm background','Los tres se distinguen':'All three stand apart','Apoyo y acento compiten':'Support and accent compete',
+Principal:'Primary',Acento:'Accent',Apoyo:'Support',Nuevo:'New',Destacado:'Featured',Serie:'Series'};
+const t=k=>EN&&DIC[k]||k,L=(es,en)=>EN?en:es,nm=n=>EN?n.replace('Terna','Trio'):n,pc=v=>v+L(' %','%');
+if(EN){document.documentElement.lang='en';const w=document.createTreeWalker(document.getElementById('c3'),4);for(let n;n=w.nextNode();)n.data=t(n.data);for(const e of document.querySelectorAll('#c3 [aria-label],#c3 [placeholder]'))for(const a of ['aria-label','placeholder'])if(e.hasAttribute(a))e.setAttribute(a,t(e.getAttribute(a)))}
+$('mk').textContent=CFG.marca||L('MARCA','BRAND');$('ti').textContent=CFG.titulo||L('El arte de elegir color','The art of choosing color');$('de').textContent=CFG.texto||L('Una muestra para ver cómo se lee el texto y cómo trabaja cada color.','A sample to see how text reads and how each color works.');
+const BAN={Verde:[65,170],Rosa:[305,350],Naranja:[15,40],Amarillo:[40,65],Azul:[170,255],Rojo:[350,15]},POLY={'Triángulo':3,'Cuadrado':4,'Pentágono':5};
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),al=(c,a)=>`rgba(${rgb(c).map(v=>v*255|0)},${a})`;
+function hsv(c){const[r,g,b]=rgb(c),x=Math.max(r,g,b),d=x-Math.min(r,g,b);let h=0;if(d)h=x===r?((g-b)/d)%6:x===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,x?d/x:0,x]}
+const ch3=(h,s,v)=>{h=((h%360)+360)%360;const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return[f(5),f(3),f(1)]};
+const hx=(h,s,v)=>'#'+ch3(h,s,v).map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('').toUpperCase();
+const lum=c=>{const[r,g,b]=rgb(c).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const on=c=>cr(c,'#FFFFFF')>cr(c,'#17101C')?'#FFFFFF':'#17101C';
+const prin=()=>(S-.55)**2+(B-.89)**2<=(S-.89)**2+(B-.55)**2;
+const vert=n=>{const t=H*Math.PI/180,d=S-.5;return Array.from({length:n},(_,k)=>{const a=t+2*Math.PI*k/n;return[d*Math.cos(t)+.5*Math.cos(a),d*Math.sin(t)+.5*Math.sin(a)]})};
+const poly=n=>vert(n).slice(1).map(([x,y])=>hx(Math.atan2(y,x)*180/Math.PI,Math.min(1,Math.hypot(x,y)),B));
+// Figura «Terracota y bosque»: solo gira; grados, saturación y brillo de verde, crema y amarillo son fijos
+const brew=()=>[[112.6,.641,.306],[17.34,.2358,.965],[30.3,.928,.984]].map(([d,s,v])=>hx(H+d,s,v));
+function formulas(){const r=(a,s=S,v=B)=>hx(H+a,s,v),av=Math.max(B,.85),as=Math.max(S,.6),t=(a=0)=>r(a,S*.35,.97);
+return[['Un solo color',[t(),r(0,S,B*.6),r(0,S*.6,av)]],['Con metal',['#C9A227','#C0C4CC','#D9A08B']],['Vecinos',[r(35,as,av),r(-35,as,av),t(20)]],['Opuesto',[r(180,as,av),t(180),r(0,S*.5,av)]],
+['Vecinos del opuesto',[r(150),r(210),t(180)]],['Triángulo',poly(3).concat(t())],['Cuadrado',poly(4)],['Pentágono',poly(5)],['Suma',[r(120),r(-45),t()]],
+[ABN,[r(53,S*.8),'#000000',r(33,S*.9,Math.min(1,B*1.06))]],[BRW,brew()],['Áureo 1',[r(137.5),r(0,S*.4,B*.8),r(137.5,S*.4,.97)]],['Áureo 2',[r(-137.5,S,.95),r(0,S*.382,B+(1-B)*.382),r(0,S,B*.382)]],['Fibonacci',[r(144,hi?.89:.55,.89),r(0,.89,.55),r(144,hi?.55:.89,.89)]]]}
+const ABN='Abanico con negro',BRW='Terracota y bosque',FIG=[ABN,BRW];
+// Catálogo: [número, familia, categoría, hex 60+30+10]
+const TERNAS=[[1,"O","A","EFE7DA1B2A45E8A020"],[2,"N","B","2325264A55638FE3C0"],[3,"O","D","BFE3F50F5E7CFF6F59"],[4,"O","A","F3EEE21F3D32D9A21B"],[5,"O","A","E9DCC63D2645EE8434"],[6,"N","B","1E2126465366B5E655"],[7,"V","B","171A2B444A6DB9A7FF"],[8,"O","D","CDEFE811615FFF5C74"],[9,"O","A","E6DDF74B3A8FFF8A4C"],[10,"O","D","FFFFFF006039A37E2C"],[11,"N","B","81D8D1DCE2E1000000"],[12,"V","C","F7F1E68C70482A2016"],[13,"N","C","1213140070CCFFFFFF"],[14,"N","C","000000107C10FFFFFF"],[15,"N","D","000000FFFFFFFFAB00"],[16,"N","B","F4EADEF37021000000"],[17,"M","A","FFFFFF000000C69B3C"],[18,"V","D","F4EDE47E2E35A68852"],[19,"V","A","553729E6D3A3000000"],[20,"O","D","F4EADE2040308F1010"],[21,"M","C","FFFFFF111111916E27"],[22,"N","A","F7F4EF2B2B2BC9C2B6"],[23,"M","A","F5F0E62A2A28C9A227"],[24,"M","A","F4F4F623262EC0C4CC"],[25,"V","A","EAF1F81E3A5F8FC1E8"],[26,"V","A","F7E9E46E2F3AF2A38F"],[27,"O","A","EFF3E43B2A57B7D44A"],[28,"N","B","101820263442FF7A1A"],[29,"M","B","1414142C2A27D8C08A"],[30,"M","B","F3F1ECD9D4CA6E532B"],[31,"M","B","1B1D22363A43D9A08B"],[32,"V","B","0E23231C44405FE0C0"],[33,"V","B","FBEFE6F3D3C08A2D12"],[34,"O","B","1D123333245CFFC233"],[35,"N","C","0A0A0A6B6B6BF5F5F5"],[36,"N","C","FFFFFF1F5FD10B1026"],[37,"M","C","0B0B0C7A5C2EF1E3BC"],[38,"M","C","FAF7F08C6A3F17130E"],[39,"M","C","111317646B78E9ECF2"],[40,"V","C","0C0A1F6A45D9E6DDFF"],[41,"V","C","FFF5E6B23A102A0B02"],[42,"O","C","06141A0F7C8CFFD9C7"],[43,"N","D","FFFFFF333A451E6B52"],[44,"M","D","F6F1E71C1C1C6B5427"],[45,"M","D","14171CD5D8DFD9BE7A"],[46,"V","D","F1F6EE24523B3F7D4E"],[47,"V","D","101935F2D0A4F4B183"],[48,"O","D","F8F1E41F4E8CB8432F"],[49,"O","D","1034A67491A3E3261B"],[50,"O","D","EAD9B86B7A2FF4546A"],[51,"O","D","F79AAB8A3A630A4DFF"],[52,"O","D","F0DCCBE9385F078673"],[53,"V","D","0C0A1F3FDDFDE873ED"],[54,"O","A","CFC8F52E1A5EB8F03C"],[55,"N","C","070707D8D2C8E0142F"],[56,"V","A","E4DCD333421FFF5B14"],[57,"N","A","FAF8F308090BCDF22B"],[58,"O","D","F3EEE817645FFF6845"],[59,"V","D","0000006D8F6339FF88"],[60,"O","A","39F0AE000000FF0000"],[61,"O","D","D8E2EB134371DB0D75"],[62,"V","A","F4EFEB4D3E37FF7C80"],[63,"O","D","E2006EFFFDFF00FFC5"]];
+const FAM={N:'Un color con neutros',M:'Neutros con metal',V:'Colores vecinos',O:'Opuestos'},CAT={A:'Acento sobre apoyo',B:'Fondo tranquilo',C:'Los tres se distinguen',D:'Apoyo y acento compiten'};
+let view='f',fam='N',kat='A',own=true;
+const PCT={3:[60,30,10],4:[60,25,10,5],5:[55,23,11,7,4]},ROL=['Fondo','Principal','Acento','Apoyo','Extra'];
+function build([name,e]){if(FIG.includes(name)){const bg=hx(H,S,B),cols=[bg,...e],text=name===BRW&&cr(bg,e[1])>=3?e[1]:cr(bg,'#000000')>=cr(bg,'#FFFFFF')?'#000000':'#FFFFFF';return{name,cols,text,ok:cr(cols[2],bg)>=3||cr(cols[2],cols[1])>=3}}const fib=name==='Fibonacci';let bg=dark?hx(H,Math.min(S,.6),.13):hx(H,Math.min(S,.05),1),p=hx(H,S,B);
+if(fib){p=hx(H,.55,.89);if(!dark)bg=hx(H,.05,1)}
+const ink=fib?hx(H,.89,.55):hx(H,Math.min(S,.85),.2),text=cr(bg,'#FFFFFF')>cr(bg,ink)?'#FFFFFF':ink;
+const cols=[bg,p,...e].slice(0,N);while(cols.length<N)cols.push(hx(H,S*.45,.9));
+const a=cols[2];return{name,cols,text,ok:cr(a,p)>=3||cr(a,bg)>=3}}
+function terna([n,f,c,x]){const cols=[0,6,12].map(i=>'#'+x.slice(i,i+6)),[bg,p,a]=cols;return{name:'Terna '+n,f,c,cols,text:cr(bg,p)>=4.5?p:on(bg),ok:cr(a,p)>=3||cr(a,bg)>=3}}
+// Ternas sobre el color base: posición según la familia (sección 4b del análisis)
+const croma=c=>{const v=rgb(c);return Math.max(...v)-Math.min(...v)};
+const catOf=([a,b,c])=>{const p=cr(a,b),q=cr(a,c),r=cr(b,c);return p>=3&&q>=3&&r>=3?'C':p>=4.5&&q<3&&r>=3?'A':p<3&&q>=4.5?'B':r<3&&p>=3?'D':'–'};
+function adapta(t){const q=terna(t),base=hx(H,S,B),f=t[1],neutro=croma(base)<.15,y=lum(base);let cols=q.cols.slice(),pos=null;
+const tinte=c=>{const[,,v]=hsv(c);return v>.99||v<.05?c:hx(H,Math.min(S,.1),v)};
+if(f==='M'&&!neutro)cols=cols.map(c=>croma(c)<.15?tinte(c):c);
+else{pos=neutro?(Math.abs(lum(cols[0])-y)<=Math.abs(lum(cols[1])-y)?0:1):f==='N'?(y>.55&&croma(base)<.5?0:2):f==='V'?1:y>.6?0:y<.1?1:2;
+if(!neutro){const ref=croma(cols[pos])>=.15?cols[pos]:cols.reduce((m,c)=>croma(c)>croma(m)?c:m),d=H-hsv(ref)[0];
+cols=cols.map((c,i)=>{if(croma(c)<.15)return c;const[h,s,v]=hsv(c);return f==='N'?hx(H,Math.min(S,.1),v):f==='O'?hx(H+((pos===2?i!==2:i===2)?180:0),s,v):hx(h+d,s,v)})}
+cols[pos]=base}
+const[bg,p,a]=cols;return{...q,cols,pos,c:catOf(cols),text:cr(bg,p)>=4.5?p:on(bg),ok:cr(a,p)>=3||cr(a,bg)>=3}}
+const banned=c=>{const[h,s,v]=hsv(c);if(s<.18||v<.2)return false;return Object.keys(ban).some(k=>{if(!ban[k])return false;const[a,b]=BAN[k];return a<b?h>=a&&h<b:h>=a||h<b})};
+function chip(id,label,isOn,fn,show){const e=document.createElement('span');e.className='ch';e.textContent=t(label);e.tabIndex=0;e.setAttribute('role','button');e._on=isOn;e._show=show;e.onclick=()=>{fn();draw()};$(id).appendChild(e)}
+[3,4,5].forEach(n=>chip('nn',n,()=>N===n,()=>N=n));
+[['Claro',false],['Oscuro',true]].forEach(([l,d])=>chip('bgm',l,()=>dark===d,()=>dark=d));
+Object.keys(BAN).forEach(k=>chip('ex',k,()=>!!ban[k],()=>ban[k]=!ban[k]));
+chip('op','Resaltar acento (Fibonacci)',()=>hi,()=>hi=!hi);
+[['Fórmulas','f'],['Ternas por familia','fam'],['Ternas por categoría','cat']].forEach(([l,k])=>chip('vw',l,()=>view===k,()=>view=k));
+Object.entries(FAM).forEach(([k,l])=>chip('gr',l,()=>fam===k,()=>fam=k,()=>view==='fam'));
+Object.entries(CAT).forEach(([k,l])=>chip('gr',k+' · '+t(l),()=>kat===k,()=>kat=k,()=>view==='cat'));
+[['Mi color',true],['Originales',false]].forEach(([l,k])=>chip('md',l,()=>own===k,()=>own=k));
+const pickSel=()=>list.find(x=>x.name===sel)||list[0];
+function draw(){const tm=N===3&&view!=='f';
+const all=tm?TERNAS.map(own?adapta:terna).filter(q=>view==='fam'?q.f===fam:q.c===kat):formulas().filter(f=>!FIG.includes(f[0])||N===4).map(build);
+list=all.filter(q=>!(tm?q.cols.filter((c,i)=>i!==q.pos):q.cols.slice(FIG.includes(q.name)?1:2)).some(banned));
+$('vw').style.display=N===3?'':'none';$('gr').style.display=$('md').style.display=tm?'':'none';
+for(const e of $('gr').querySelectorAll('.ch'))e.style.display=e._show()?'':'none';
+for(const i of ['bgm','op'])$(i).style.display=tm?'none':'';
+document.querySelector('#c3 .top').style.display=tm&&!own?'none':'';
+const q=pickSel(),hidden=all.filter(x=>!list.includes(x)).map(x=>x.name);
+document.querySelectorAll('#c3 .r .ch').forEach(e=>e.setAttribute('aria-pressed',e._on()));
+$('gal').innerHTML=list.map(x=>`<div class="it" role="button" tabindex="0" data-n="${x.name}" aria-pressed="${x===q}"><div class="bar">${x.cols.map((c,j)=>`<span style="flex:${PCT[N][j]};background:${c}"></span>`).join('')}</div><div class="nm"><span>${nm(t(x.name))}${tm?' · '+(view==='fam'?x.c:x.f):''}</span><span>${x.ok?'✓':'!'}</span></div></div>`).join('');
+$('st').style.display=q?'':'none';$('use').style.setProperty('display',q?'block':'none','important');
+const fib=q&&q.name==='Fibonacci',s=fib?(prin()?.55:.89):S,v=fib?(prin()?.89:.55):B;
+$('rs').value=Math.round(s*100);$('rb').value=Math.round(v*100);$('vs').textContent=Math.round(s*100);$('vb').textContent=Math.round(v*100);$('rs').disabled=$('rb').disabled=!!fib;
+if(document.activeElement!==$('hex'))$('hex').value=hx(H,S,B);
+const leg=L('✓ el acento se ve bien, ! contrasta poco.','✓ the accent reads well, ! low contrast.'),hid=L(' Ocultas por tus filtros: ',' Hidden by your filters: ');
+$('info').textContent=leg+(hidden.length?hid+hidden.map(t).join(', ')+'.':'')+(fib?L(' Tu color entra como ',' Your color is used as the ')+(prin()?L('principal','primary color'):L('color de textos','text color'))+'.':'');
+if(tm)$('info').textContent=(view==='fam'?t(FAM[fam])+L('. La letra es la categoría de contraste. ','. The letter is the contrast category. '):t(CAT[kat])+L('. La letra es la familia (N, M, V u O). ','. The letter is the family (N, M, V or O). '))+leg+(hidden.length?hid+hidden.length+'.':'');
+if(tm&&own&&q)$('info').textContent+=q.pos===null?L(' En metal, tu color solo tiñe los neutros.',' With metal, your color only tints the neutrals.'):L(` En la ${q.name.toLowerCase()}, tu color va al ${PCT[3][q.pos]} %.`,` In ${nm(q.name).toLowerCase()}, your color takes the ${PCT[3][q.pos]}% share.`);
+if(!list.length)$('gal').textContent=L('No hay ternas de este grupo con estos filtros y este color.','No trios in this group match these filters and this color.'),$('roles').innerHTML='';
+if(!tm||own)wheel(q);if(q){paintCard(q);const u=$('use').style;u.setProperty('background',q.cols[1],'important');u.setProperty('color',on(q.cols[1]),'important')}}
+function wheel(q){const xy=([x,y])=>[100+100*x,100-100*y],pt=c=>{const[h,s]=hsv(c),a=h*Math.PI/180;return xy([s*Math.cos(a),s*Math.sin(a)])},n=q&&POLY[q.name],fan=q&&q.name===ABN;
+const dot=(p,r,f)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${f}" stroke="#fff" stroke-width="2.5" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"/>`;
+const t=H*Math.PI/180,me=xy([S*Math.cos(t),S*Math.sin(t)]);
+$('ov').innerHTML=(n?`<polygon points="${vert(n).map(xy).join(' ')}" fill="rgba(255,255,255,.14)" stroke="#222" stroke-width="1.5"/>`+vert(n).slice(1).map((p,i)=>dot(xy(p),6,poly(n)[i])).join(''):q?q.cols.slice(2).map(c=>dot(pt(c),6,c)).join(''):'')+dot(me,9,hx(H,S,B));if(fan){const y=pt(q.cols[3]),l=pt(q.cols[1]);$('ov').innerHTML=`<path d="M100 100 L${me} L${y} L${l} Z" fill="rgba(0,0,0,.14)" stroke="#222" stroke-width="1.5"/>`+dot(y,6,q.cols[3])+dot(l,7,q.cols[1])+dot([100,100],7,'#000000')+dot(me,9,q.cols[0])}if(q&&q.name===BRW){const[,g,c,y]=q.cols;$('ov').innerHTML=`<path d="M${me} L${pt(y)} L${pt(g)} L${pt(c)} Z" fill="rgba(0,0,0,.14)" stroke="#222" stroke-width="1.5"/>`+dot(pt(g),8,g)+dot(pt(c),7,c)+dot(pt(y),6,y)+dot(me,9,q.cols[0])}}
+function paintCard(q){const[bg,p,a,c4=p,c5=a]=q.cols,st=$('st').style,d=lum(bg)<.2;
+Object.entries({'--bg':bg,'--p':p,'--a':a,'--tx':q.text,'--ob':on(a),'--ag':al(a,.42),'--gl':al(bg,d?.5:.6),'--bd':d?'rgba(255,255,255,.2)':al(q.text,.16),'--off':al(q.text,.35)}).forEach(([k,v])=>st.setProperty(k,v));
+const ex=[p,a,c4,c5];
+$('tags').innerHTML=['Nuevo','Destacado','Serie'].map((g,i)=>`<span class="tag" style="background:${ex[i+1]};color:${on(ex[i+1])}">${t(g)}</span>`).join('');
+$('bars').innerHTML=[38,62,48,80,56,94,70].map((h,i)=>`<i style="height:${h}%;background:${ex[i%4]}"></i>`).join('');
+$('roles').innerHTML=q.cols.map((c,j)=>`<div class="sw" data-c="${c}" role="button" tabindex="0"><i style="background:${c}"></i>${t(ROL[j])} ${pc(PCT[N][j])}<br>${c}</div>`).join('');
+U=[bg,p,a,c4,c5].map(rgb);paint()}
+const G=$('gl').getContext('webgl');let loc={},T=0;
+if(G){const sh=(t,src)=>{const o=G.createShader(t);G.shaderSource(o,src);G.compileShader(o);return o},P=G.createProgram();
+G.attachShader(P,sh(35633,'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'));
+G.attachShader(P,sh(35632,`precision mediump float;uniform vec2 R;uniform float t;uniform vec3 c0,c1,c2,c3,c4;
+float bl(vec2 u,vec2 c,float r){return smoothstep(r,0.,length(u-c));}
+void main(){vec2 u=gl_FragCoord.xy/R.x;float h=R.y/R.x;u+=.09*vec2(sin(u.y*5.+t*.5),cos(u.x*6.-t*.4));
+vec3 c=c0;c=mix(c,c1,bl(u,vec2(.15+.15*sin(t*.23),h*.82),.85));c=mix(c,c2,bl(u,vec2(.92,h*.62),.6));c=mix(c,c3,bl(u,vec2(.1,h*.36),.65));c=mix(c,c4,bl(u,vec2(.75+.2*sin(t*.27),h*.1),.75));
+c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)*.055;gl_FragColor=vec4(c,1.);}`));
+G.linkProgram(P);G.useProgram(P);G.bindBuffer(34962,G.createBuffer());G.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);
+const a=G.getAttribLocation(P,'q');G.enableVertexAttribArray(a);G.vertexAttribPointer(a,2,5126,false,0,0);['R','t','c0','c1','c2','c3','c4'].forEach(n=>loc[n]=G.getUniformLocation(P,n))}
+function paint(){if(!G||!U)return;const c=$('gl'),w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h;G.viewport(0,0,w,h)}G.uniform2f(loc.R,w,h);G.uniform1f(loc.t,T);U.forEach((v,i)=>G.uniform3fv(loc['c'+i],v));G.drawArrays(4,0,3)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;const loop=n=>{if(n-last>40){last=n;T=n/1000;paint()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+new ResizeObserver(()=>paint()).observe($('st'));
+const x2=$('cv').getContext('2d'),im=x2.createImageData(400,400);
+for(let y=0;y<400;y++)for(let x=0;x<400;x++){const dx=x-200,dy=200-y,r=Math.hypot(dx,dy)/200;if(r<=1){const c=ch3(Math.atan2(dy,dx)*180/Math.PI,r,1);im.data.set([c[0]*255,c[1]*255,c[2]*255,255],(y*400+x)*4)}}
+x2.putImageData(im,0,0);
+function pick(e){const r=$('wh').getBoundingClientRect(),dx=e.clientX-r.left-100,dy=100-(e.clientY-r.top);H=(Math.atan2(dy,dx)*180/Math.PI+360)%360;S=Math.min(1,Math.hypot(dx,dy)/100);if(B<.2)B=.6;draw()}
+$('wh').onpointerdown=e=>{$('wh').setPointerCapture(e.pointerId);pick(e)};$('wh').onpointermove=e=>{if(e.buttons)pick(e)};
+$('hex').oninput=e=>{let v=e.target.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){[H,S,B]=hsv(v);draw()}};
+$('rs').oninput=e=>{S=e.target.value/100;draw()};$('rb').oninput=e=>{B=e.target.value/100;draw()};
+$('gal').onclick=e=>{const d=e.target.closest('.it');if(d){sel=d.dataset.n;draw()}};
+$('roles').onclick=e=>{const d=e.target.closest('.sw');if(d&&navigator.clipboard)navigator.clipboard.writeText(d.dataset.c).catch(()=>{})};
+document.querySelectorAll('#st .tg').forEach(e=>e.onclick=()=>e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true'));
+$('use').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('use').click()}};
+const CHAT=typeof sendPrompt==='function',USE=CHAT?t('Usar esta paleta ↗'):L('Copiar paleta','Copy palette');
+$('use').textContent=USE;
+if(!CHAT)document.body.style.cssText='max-width:720px;margin:0 auto;padding:16px;background:var(--color-background-primary)';
+$('use').onclick=()=>{const q=pickSel();if(!q)return;const msg=L(`/colorea: quiero usar la paleta ${q.name} (${N} colores): `,`/colorea: I want to use the ${nm(t(q.name))} palette (${N} colors): `)+q.cols.join(', ');
+if(CHAT)return sendPrompt(msg);
+const manual=()=>prompt(L('Copia tu paleta:','Copy your palette:'),msg);
+if(!navigator.clipboard)return manual();
+navigator.clipboard.writeText(msg).then(()=>{$('use').textContent=L('Copiada ✓','Copied ✓');setTimeout(()=>$('use').textContent=USE,2000)},manual)};
+[H,S,B]=hsv(CFG.color);draw();
+</script>

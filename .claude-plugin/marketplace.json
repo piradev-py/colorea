@@ -1,0 +1,7 @@
+{
+  "name": "colorea",
+  "owner": { "name": "PiraDev" },
+  "plugins": [
+    { "name": "colorea", "source": "./", "description": "Interactive color palette picker (English and Spanish)." }
+  ]
+}

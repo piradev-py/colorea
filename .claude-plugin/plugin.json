@@ -1,0 +1,7 @@
+{
+  "name": "colorea",
+  "version": "1.0.0",
+  "description": "Interactive color palette picker for Claude (English and Spanish).",
+  "author": { "name": "PiraDev" },
+  "license": "MIT"
+}
