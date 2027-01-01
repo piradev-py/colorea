@@ -1,26 +1,76 @@
-# colorea
+<p align="center">
+  <img src="docs/capturas/banner-es.svg" alt="colorea" width="900">
+</p>
 
-*[English](README.md)*
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude-Skill-8A63D2" alt="Claude Skill">
+  <img src="https://img.shields.io/badge/Claude_Code-compatible-D97757?logo=anthropic&logoColor=white" alt="Claude Code compatible">
+  <img src="https://img.shields.io/badge/idioma-EN_%7C_ES-1E40AF" alt="English and Spanish">
+  <img src="https://img.shields.io/badge/release-v1.0.0-111827" alt="v1.0.0">
+  <img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT license">
+</p>
 
-Elige paletas de color viéndolas aplicadas. Una skill para Claude, en español e inglés.
+<p align="center"><a href="README.md">English</a></p>
 
-## Qué hace
-Abre un círculo cromático, genera paletas de 3, 4 o 5 colores con distintas fórmulas (vecinos, opuesto, ángulo áureo, Fibonacci y más), las muestra en una tarjeta y envía la que elijas al chat para que Claude la aplique a tu logo, web, app o diseño.
+**Una skill para Claude que te deja elegir una paleta viéndola aplicada.** Escribe `/colorea`, o di simplemente «necesito colores para mi web».
 
-## Instalación en Claude
-1. Descarga `colorea.zip` desde Releases.
-2. En Claude, ve a Customize > Skills (o a Plugins, según tu versión).
-3. Sube el ZIP.
+<p align="center">
+  <img src="docs/capturas/demo-es.webp" alt="La herramienta cambiando de color y de fórmula mientras cambia la tarjeta de muestra" width="615">
+</p>
 
-Requiere tener activada la ejecución de código.
+## Instalación
 
-## Instalación en Claude Code
-Copia `skills/colorea` en `~/.claude/skills/`.
+**Claude Code**, una línea:
 
-En Claude Code no hay herramienta dentro del chat: se abre en el navegador, copias la paleta y la pegas en el chat.
+```
+/plugin install colorea --marketplace piradev-py/colorea
+```
+
+**Claude (web y escritorio):** descarga `colorea.zip` desde [Releases](https://github.com/piradev-py/colorea/releases) y súbelo en **Customize > Skills** (o Plugins, según tu versión). Requiere tener activada la ejecución de código.
+
+**A mano:** copia `skills/colorea` en `~/.claude/skills/`.
 
 ## Uso
-Escribe `/colorea`. Puedes añadir tu color o tu proyecto.
+
+```
+/colorea
+```
+
+O pídelo con tus palabras:
+
+```
+Búscame colores para el logo de una cafetería
+```
+
+```
+Quiero colorear mi web y ya tengo este azul: #0F6F8C
+```
+
+## Qué incluye
+
+| | |
+| --- | --- |
+| **Círculo cromático** | Elige a ojo o pega un HEX y ajusta saturación y brillo. |
+| **3, 4 o 5 colores** | Con la proporción de cada uno, a partir del 60/30/10. |
+| **Fórmulas** | Un solo color, metal, vecinos, opuesto, vecinos del opuesto, triángulo, cuadrado, pentágono, suma, ángulo áureo, Fibonacci. |
+| **63 ternas con nombre** | Míralas por familia o por categoría de contraste, con tu color o tal como están guardadas. |
+| **Tarjeta de muestra** | Marca, titular, botones, gráfica, interruptores y formulario, pintados con tu paleta. |
+| **Control de contraste** | ✓ o ! en cada paleta, para saber si el acento se ve. |
+| **Filtros** | Fondo claro u oscuro, y colores que no quieres ver. |
+
+## Cómo funciona
+
+1. La skill abre la herramienta dentro del chat. Si no hay widget (Claude Code), la abre en tu navegador.
+2. Pruebas paletas en la tarjeta de muestra.
+3. Pulsas **Usar esta paleta**. En el navegador el botón la copia y la pegas en el chat.
+4. Claude comprueba el contraste del texto y la aplica a tu logo, web, app o diseño.
+
+## Letra pequeña
+
+- Los repartos de 4 y 5 colores son una propuesta propia, sin estudio que los respalde.
+- Recolorear una imagen plana es un boceto. La versión final necesita el vector o las capas.
+- Las tipografías se cargan desde jsDelivr. Sin conexión se usan las del sistema.
 
 ## Licencia
-[MIT](LICENSE). Ver [CREDITS](CREDITS.md).
+
+[MIT](LICENSE). Créditos de las tipografías en [CREDITS](CREDITS.md).

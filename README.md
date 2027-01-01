@@ -1,26 +1,76 @@
-# colorea
+<p align="center">
+  <img src="docs/capturas/banner-en.svg" alt="colorea" width="900">
+</p>
 
-*[Español](README.es.md)*
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude-Skill-8A63D2" alt="Claude Skill">
+  <img src="https://img.shields.io/badge/Claude_Code-compatible-D97757?logo=anthropic&logoColor=white" alt="Claude Code compatible">
+  <img src="https://img.shields.io/badge/language-EN_%7C_ES-1E40AF" alt="English and Spanish">
+  <img src="https://img.shields.io/badge/release-v1.0.0-111827" alt="v1.0.0">
+  <img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT license">
+</p>
 
-Pick color palettes by seeing them applied. A skill for Claude, in English and Spanish.
+<p align="center"><a href="README.es.md">Español</a></p>
 
-## What it does
-Opens a color wheel, builds 3, 4 or 5 color palettes with different formulas (analogous, complementary, golden angle, Fibonacci and more), shows them on a sample card and sends the one you choose back to the chat so Claude can apply it to your logo, website, app or design.
+**A Claude skill that lets you pick a color palette by seeing it applied.** Type `/colorea`, or just say "I need colors for my website".
 
-## Install in Claude
-1. Download `colorea.zip` from Releases.
-2. In Claude, go to Customize > Skills (or Plugins, depending on your version).
-3. Upload the ZIP.
+<p align="center">
+  <img src="docs/capturas/demo-en.webp" alt="The tool switching between colors and formulas while the sample card changes" width="615">
+</p>
 
-Code execution must be enabled.
+## Install
 
-## Install in Claude Code
-Copy `skills/colorea` into `~/.claude/skills/`.
+**Claude Code**, one line:
 
-In Claude Code there is no tool inside the chat: it opens in your browser, and you copy the palette and paste it back.
+```
+/plugin install colorea --marketplace piradev-py/colorea
+```
+
+**Claude (web and desktop):** download `colorea.zip` from [Releases](https://github.com/piradev-py/colorea/releases) and upload it in **Customize > Skills** (or Plugins, depending on your version). Code execution must be enabled.
+
+**By hand:** copy `skills/colorea` into `~/.claude/skills/`.
 
 ## Use
-Type `/colorea`. You can add your color or your project.
+
+```
+/colorea
+```
+
+Or ask in your own words:
+
+```
+Find me colors for a coffee shop logo
+```
+
+```
+I want to color my website, and I already have this blue: #0F6F8C
+```
+
+## What you get
+
+| | |
+| --- | --- |
+| **Color wheel** | Pick by eye or paste a HEX, then adjust saturation and brightness. |
+| **3, 4 or 5 colors** | With the share each one should take, from 60/30/10. |
+| **Formulas** | Single color, metal, analogous, complementary, split complementary, triangle, square, pentagon, sum, golden angle, Fibonacci. |
+| **63 named trios** | Browse them by family or by contrast category, on your color or as saved. |
+| **Live sample card** | Brand, headline, buttons, chart, toggles and a form, painted with your palette. |
+| **Contrast check** | ✓ or ! on every palette, so you know if the accent reads. |
+| **Filters** | Light or dark background, and colors you never want to see. |
+
+## How it works
+
+1. The skill opens the tool inside the chat. Without a chat widget (Claude Code), it opens in your browser.
+2. You try palettes on the sample card.
+3. Press **Use this palette**. In the browser the button copies it, and you paste it into the chat.
+4. Claude checks text contrast and applies it to your logo, website, app or design.
+
+## Fine print
+
+- The 4 and 5 color splits are this skill's own proposal, not backed by a study.
+- Recoloring a flat image is a draft. A final version needs the vector or the layers.
+- Fonts load from jsDelivr. Without a connection, system fonts are used.
 
 ## License
-[MIT](LICENSE). See [CREDITS](CREDITS.md).
+
+[MIT](LICENSE). Font credits in [CREDITS](CREDITS.md).
