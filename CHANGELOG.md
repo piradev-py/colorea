@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.1.0
+- Web version and CSS code copy / Versión web y copia de código CSS.
+- Works as a skill in other agents / Funciona como skill en otros agentes.
 - Colorea distribution, 6 colors / Distribución Colorea, 6 colores.
 - 63 named trios / 63 ternas con nombre.
 

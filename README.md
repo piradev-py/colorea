@@ -12,11 +12,15 @@
 
 <p align="center"><a href="README.es.md">Español</a></p>
 
-**A Claude skill that lets you pick a color palette by seeing it applied.** Type `/colorea`, or just say "I need colors for my website".
+**A skill for Claude and other AI agents that lets you pick a color palette by seeing it applied.** Type `/colorea`, or just say "I need colors for my website".
 
 <p align="center">
   <img src="docs/capturas/demo-en.webp" alt="The tool switching between colors and formulas while the sample card changes" width="615">
 </p>
+
+## Try it on the web
+
+No install: open **[piradev-py.github.io/colorea/](https://piradev-py.github.io/colorea/)**, pick your palette and press **Copy palette and code**. You get the HEX values and CSS variables, ready for your project or any AI chat.
 
 ## Install
 
@@ -29,6 +33,13 @@
 **Claude (web and desktop):** download `colorea.zip` from [Releases](https://github.com/piradev-py/colorea/releases) and upload it in **Customize > Skills** (or Plugins, depending on your version). Code execution must be enabled.
 
 **By hand:** copy `skills/colorea` into `~/.claude/skills/`.
+
+**Codex, Gemini CLI, Cursor, GitHub Copilot:** they read skills from `~/.agents/skills/`.
+
+```bash
+git clone https://github.com/piradev-py/colorea
+mkdir -p ~/.agents/skills && cp -r colorea/skills/colorea ~/.agents/skills/
+```
 
 ## Use
 
@@ -61,7 +72,7 @@ I want to color my website, and I already have this blue: #0F6F8C
 
 ## How it works
 
-1. The skill opens the tool inside the chat. Without a chat widget (Claude Code), it opens in your browser.
+1. The skill opens the tool inside the chat. Agents without a chat widget open it in your browser.
 2. You try palettes on the sample card.
 3. Press **Use this palette**. In the browser the button copies it, and you paste it into the chat.
 4. Claude checks text contrast and applies it to your logo, website, app or design.

@@ -1,4 +1,4 @@
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><title>Colorea</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5/400-italic.css');
@@ -176,13 +176,19 @@ $('gal').onclick=e=>{const d=e.target.closest('.it');if(d){sel=d.dataset.n;draw(
 $('roles').onclick=e=>{const d=e.target.closest('.sw');if(d&&navigator.clipboard)navigator.clipboard.writeText(d.dataset.c).catch(()=>{})};
 document.querySelectorAll('#st .tg').forEach(e=>e.onclick=()=>e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true'));
 $('use').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('use').click()}};
-const CHAT=typeof sendPrompt==='function',USE=CHAT?t('Usar esta paleta ↗'):L('Copiar paleta','Copy palette');
+const CHAT=typeof sendPrompt==='function',USE=CHAT?t('Usar esta paleta ↗'):L('Copiar paleta y código','Copy palette and code');
 $('use').textContent=USE;
-if(!CHAT)document.body.style.cssText='max-width:720px;margin:0 auto;padding:16px;background:var(--color-background-primary)';
+// the web version is always dark; inside a chat the host theme rules
+if(!CHAT){const st=document.documentElement.style;st.colorScheme='dark';st.background='#1c1c1c';
+Object.entries({'text-primary':'#eee','text-secondary':'#aaa','background-primary':'#1c1c1c','border-secondary':'#fff5','border-tertiary':'#fff2'}).forEach(([k,v])=>st.setProperty('--color-'+k,v));
+document.body.style.cssText='max-width:720px;margin:0 auto;padding:16px;background:#1c1c1c'}
 $('use').onclick=()=>{const q=pickSel();if(!q)return;const msg=L(`/colorea: quiero usar la paleta ${full(q.name)} (${N} colores): `,`/colorea: I want to use the ${full(q.name)} palette (${N} colors): `)+q.cols.join(', ');
 if(CHAT)return sendPrompt(msg);
-const manual=()=>prompt(L('Copia tu paleta:','Copy your palette:'),msg);
+// outside the chat: a message any assistant understands, plus ready-to-use CSS
+const css=q.cols.map((c,i)=>`  --color-${['background','primary','accent','support','extra','detail'][i]}: ${c};`).join('\n'),
+code=L(`Quiero usar la paleta ${full(q.name)} (${N} colores): `,`I want to use the ${full(q.name)} palette (${N} colors): `)+q.cols.join(', ')+`\n\n:root {\n${css}\n}\n`;
+const manual=()=>prompt(L('Copia tu paleta:','Copy your palette:'),code);
 if(!navigator.clipboard)return manual();
-navigator.clipboard.writeText(msg).then(()=>{$('use').textContent=L('Copiada ✓','Copied ✓');setTimeout(()=>$('use').textContent=USE,2000)},manual)};
+navigator.clipboard.writeText(code).then(()=>{$('use').textContent=L('Copiada ✓','Copied ✓');setTimeout(()=>$('use').textContent=USE,2000)},manual)};
 [H,S,B]=hsv(CFG.color);draw();
 </script>
