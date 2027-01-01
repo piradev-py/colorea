@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/capturas/banner-en.svg" alt="colorea" width="900">
+  <img src="docs/capturas/logo.svg" alt="Colorea" width="520">
 </p>
 
 <p align="center">
@@ -51,8 +51,9 @@ I want to color my website, and I already have this blue: #0F6F8C
 | | |
 | --- | --- |
 | **Color wheel** | Pick by eye or paste a HEX, then adjust saturation and brightness. |
-| **3, 4 or 5 colors** | With the share each one should take, from 60/30/10. |
+| **3 to 6 colors** | With the share each one should take, from 60/30/10. |
 | **Formulas** | Single color, metal, analogous, complementary, split complementary, triangle, square, pentagon, sum, golden angle, Fibonacci. |
+| **Colorea distribution** | The 6 color brand palette, rotating with your color. |
 | **63 named trios** | Browse them by family or by contrast category, on your color or as saved. |
 | **Live sample card** | Brand, headline, buttons, chart, toggles and a form, painted with your palette. |
 | **Contrast check** | ✓ or ! on every palette, so you know if the accent reads. |
@@ -67,7 +68,7 @@ I want to color my website, and I already have this blue: #0F6F8C
 
 ## Fine print
 
-- The 4 and 5 color splits are this skill's own proposal, not backed by a study.
+- The 4, 5 and 6 color splits are this skill's own proposal, not backed by a study.
 - Recoloring a flat image is a draft. A final version needs the vector or the layers.
 - Fonts load from jsDelivr. Without a connection, system fonts are used.
 

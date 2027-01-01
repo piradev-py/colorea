@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/capturas/banner-es.svg" alt="colorea" width="900">
+  <img src="docs/capturas/logo.svg" alt="Colorea" width="520">
 </p>
 
 <p align="center">
@@ -51,8 +51,9 @@ Quiero colorear mi web y ya tengo este azul: #0F6F8C
 | | |
 | --- | --- |
 | **Círculo cromático** | Elige a ojo o pega un HEX y ajusta saturación y brillo. |
-| **3, 4 o 5 colores** | Con la proporción de cada uno, a partir del 60/30/10. |
+| **De 3 a 6 colores** | Con la proporción de cada uno, a partir del 60/30/10. |
 | **Fórmulas** | Un solo color, metal, vecinos, opuesto, vecinos del opuesto, triángulo, cuadrado, pentágono, suma, ángulo áureo, Fibonacci. |
+| **Distribución Colorea** | La paleta de la marca, de 6 colores, que gira con tu color. |
 | **63 ternas con nombre** | Míralas por familia o por categoría de contraste, con tu color o tal como están guardadas. |
 | **Tarjeta de muestra** | Marca, titular, botones, gráfica, interruptores y formulario, pintados con tu paleta. |
 | **Control de contraste** | ✓ o ! en cada paleta, para saber si el acento se ve. |
@@ -67,7 +68,7 @@ Quiero colorear mi web y ya tengo este azul: #0F6F8C
 
 ## Letra pequeña
 
-- Los repartos de 4 y 5 colores son una propuesta propia, sin estudio que los respalde.
+- Los repartos de 4, 5 y 6 colores son una propuesta propia, sin estudio que los respalde.
 - Recolorear una imagen plana es un boceto. La versión final necesita el vector o las capas.
 - Las tipografías se cargan desde jsDelivr. Sin conexión se usan las del sistema.
 

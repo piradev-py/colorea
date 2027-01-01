@@ -120,6 +120,9 @@ Refer to a trio by number and name. When adding a trio, add its name here and in
 - Fan with black: F04400/D0F030/000000/FFD91A.
 - Terracotta and forest: A2582A/1C4E29/F6E3BC/FBE112. In the tool this figure only rotates.
 
+### Colorea distribution (55/18/10/8/5/4)
+FFFDFB/FF2E88/FFC142/3B82FF/9B5CFF/2EE6C5, or 171321 as the dark background. In the tool it only rotates with the hue of the chosen color.
+
 ## 7. If none convinces: complete from one color
 Ask for (or take from the piece) a color and a family. Save this code as gen.py and run it: `python3 gen.py '#7E2E35' V` (optional third argument: category, or ALL; optional fourth: 30 or 10 to fix the position, for example `python3 gen.py '#873F2B' O ALL 10`). The base color stays untouched, in the position the family allows (4b), and the code computes the other two meeting the category. With family O they are strictly complementary; in N, M and V they are that family's two companions. Offer the best 2 or 3 visually, not the whole list. If nothing comes out, say so and try another category; do not retouch the base color without saying. The code uses Spanish variable names.
 

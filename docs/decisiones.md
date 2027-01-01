@@ -37,8 +37,9 @@ La asignación de familia de algunas ternas es aproximada (la 50 y la 53, por ej
 | Fibonacci | H + 144 |
 | Abanico con negro | H + 53 y H + 33, con negro fijo |
 | Terracota y bosque | H + 113, H + 17 y H + 30 |
+| Colorea (6 colores, paleta de la marca) | H + 66.2, H + 244.1, H + 289.0, H + 195.1 |
 
-El reparto 60/25/10/5 (4 colores) y 55/23/11/7/4 (5 colores) es propuesta propia, sin estudio que lo respalde.
+El reparto 60/25/10/5 (4 colores) 55/23/11/7/4 (5 colores) y 55/18/10/8/5/4 (Colorea) es propuesta propia, sin estudio que lo respalde.
 
 ## Análisis de las 63 ternas
 Colores en orden 60 / 30 / 10. «—» indica un color casi neutro (croma menor de 0,15), sin tono útil. La categoría es la asignada en el catálogo; los contrastes (WCAG) se han calculado desde los HEX.
