@@ -14,7 +14,7 @@ In the first reply, one sentence and the tool: read `assets/laboratorio.html` an
 
 Fill CFG with what they have already said; do not ask for the rest, it can be changed inside the tool. The keys and the Spanish values below are internal identifiers: write them exactly, in any language.
 - idioma: 'es' or 'en', the language of the conversation (any other language: 'en').
-- color: theirs, as HEX. If none, keep the sample one.
+- color: theirs, as HEX. If none but they describe a feeling, take that hue from `references/analisis.md` (3c) at S55 B89; otherwise keep the sample one.
 - colores: 3, 4, 5 or 6 (default 3). 6 is the Colorea distribution.
 - fondoOscuro (dark background): true or false.
 - sin (banned colors): Verde (green), Rosa (pink), Naranja (orange), Amarillo (yellow), Azul (blue), Rojo (red).
@@ -35,7 +35,7 @@ If none convinces them, ask what is wrong and reopen the tool with that change.
 
 ## 3. Tool rules
 - Split: 3 colors 60/30/10; 4 colors 60/25/10/5; 5 colors 55/23/11/7/4; 6 colors 55/18/10/8/5/4. The 4, 5 and 6 color splits are this skill's own proposal, not backed by a study.
-- Fibonacci (HSB): primary S55 B89, text S89 B55, background S5 B100, accent H+144 with S55 B89; boosted, S89 B89. The S and B sliders show the formula values.
+- Fibonacci (HSB): primary S55 B89, text S89 B55, background S5 B100, accent H+144 with S55 B89; text uses B34 when H is 48 to 185; boosted, S89 B89. The S and B sliders show the formula values.
 - Triangle, square and pentagon: fixed radius of half the wheel; they move with the color. The more saturated it is, the duller the others.
 - Split complementary: H+180 ± 30. Sum: H+120 and H−45. Complementary: H+180. Analogous: H ± 35.
 - Fan with black (4 colors): your color at 60%, H+53 with S×0.8 at 25%, fixed black at 10% and H+33 with S×0.9 at 5%. Black anchors the turn.

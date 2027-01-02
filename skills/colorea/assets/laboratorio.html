@@ -97,7 +97,7 @@ let view='f',fam='N',kat='A',own=true;
 const PCT={3:[60,30,10],4:[60,25,10,5],5:[55,23,11,7,4],6:[55,18,10,8,5,4]},ROL=['Fondo','Principal','Acento','Apoyo','Extra','Detalle'];
 function build([name,e]){if(name==='Colorea'){const bg=dark?'#171321':'#FFFDFB',p=hx(H,S,B),cols=[bg,p,...e];return{name,cols,text:dark?'#FFFDFB':'#171321'}}if(FIG.includes(name)){const bg=hx(H,S,B),cols=[bg,...e],text=name===BRW&&cr(bg,e[1])>=3?e[1]:cr(bg,'#000000')>=cr(bg,'#FFFFFF')?'#000000':'#FFFFFF';return{name,cols,text}}const fib=name==='Fibonacci';let bg=dark?hx(H,Math.min(S,.6),.13):hx(H,Math.min(S,.05),1),p=hx(H,S,B);
 if(fib){p=hx(H,.55,.89);if(!dark)bg=hx(H,.05,1)}
-const ink=fib?hx(H,.89,.55):hx(H,Math.min(S,.85),.2),text=cr(bg,'#FFFFFF')>cr(bg,ink)?'#FFFFFF':ink;
+const h360=(H%360+360)%360,ink=fib?hx(H,.89,h360>=48&&h360<=185?.34:.55):hx(H,Math.min(S,.85),.2),text=cr(bg,'#FFFFFF')>cr(bg,ink)?'#FFFFFF':ink;
 const cols=[bg,p,...e].slice(0,N);while(cols.length<N)cols.push(hx(H,S*.45,.9));
 const a=cols[2];return{name,cols,text}}
 function terna([n,f,c,x]){const cols=[0,6,12].map(i=>'#'+x.slice(i,i+6)),[bg,p,a]=cols;return{name:'Terna '+n,f,c,cols,text:cr(bg,p)>=4.5?p:on(bg)}}

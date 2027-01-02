@@ -45,11 +45,17 @@ Trios 10, 13, 14, 15, 16, 17, 19, 20 and 21 are very strong or very specific com
 | Color | H | S | B |
 |---|---|---|---|
 | Primary | H | 55 | 89 |
-| Text | H | 89 | 55 |
+| Text | H | 89 | 55 (34 if H is 48 to 185) |
 | Background | H | 5 | 100 |
 | Accent | H+144 (subtract 360 if it reaches 360) | 55 | 89 |
 
 For something that must stand out a lot, the accent goes to S 89, B 89.
+
+Between hue 48 and 185 (yellow to turquoise) text at brightness 55 does not reach 4.5 on the background; 34 does, and the tool applies it.
+
+Hue by feeling, when they describe a mood but give no color. Common associations, not rules: red 0 (energy, urgency), orange 28 (warmth, food), yellow 45 (optimism, price), green 140 (nature, health), blue 203 (trust, technology), violet 265 (creativity, luxury), pink 330 (beauty, youth). Suggest looking at competitors: a different hue is easier to recognize.
+
+Ready examples (primary/text/background/accent): light blue 203 66B3E3/0F5C8C/F2FAFF/E36681; violet 265 9A66E3/430F8C/F8F2FF/E3CC66; magenta 320 E366B9/8C0F63/FFF2FB/87E366; coral 350 E3667B/8C0F24/FFF2F4/66E383; orange 28 E3A066/8C4A0F/FFF8F2/66E3D2; mustard 45 E3C466/8C6D0F/FFFCF2/66D0E3; aqua green 165 66E3C4/0A5743/F2FFFC/E366D0; turquoise 185 66D9E3/0A5057/F2FEFF/E366A7.
 
 With a given color: check whether its S and B are closer to 55/89 (primary) or 89/55 (text). Keep its hue, move S and B to that role's values and derive the other three. Warn if it is very light, very dark or nearly grey; a pure grey has no hue. Without a color, propose 4 hues.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+- Darker Fibonacci text for yellow to turquoise hues / Texto Fibonacci más oscuro de amarillo a turquesa.
+- Hues by feeling and ready palettes / Tonos por sensación y paletas listas.
+
 ## 1.2.0
 - Red legibility warning with the reason / Aviso rojo de legibilidad con el motivo.
 
