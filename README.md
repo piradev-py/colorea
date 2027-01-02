@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/GitHub_Copilot-compatible-24292F" alt="GitHub Copilot">
   <img src="https://img.shields.io/badge/Claude_Code-compatible-D97757?logo=anthropic&logoColor=white" alt="Claude Code compatible">
   <img src="https://img.shields.io/badge/language-EN_%7C_ES-1E40AF" alt="English and Spanish">
-  <img src="https://img.shields.io/badge/release-v1.3.0-111827" alt="v1.3.0">
+  <img src="https://img.shields.io/badge/release-v1.4.0-111827" alt="v1.4.0">
   <img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT license">
 </p>
 

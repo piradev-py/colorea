@@ -126,6 +126,17 @@ Refer to a trio by number and name. When adding a trio, add its name here and in
 - Fan with black: F04400/D0F030/000000/FFD91A.
 - Terracotta and forest: A2582A/1C4E29/F6E3BC/FBE112. In the tool this figure only rotates.
 
+### Saved palettes from web examples (background/primary/accent/...)
+In the tool they rotate; typing the color marked * gives the original. 5 color codes are approximate (read from screenshots).
+- Night bookshop: 1B1A2E/F4EDE1/C8372D*/E3B65B.
+- Ice cream shop: FFF1C9/4A2C21/F2557A*/A8C66C.
+- Sea summer: F6E4DF/13294B/F5F065/3E7CB1*.
+- Wine and orange: 541740/A83D5B*/DD5432/B98148/C74243.
+- Turquoise and sand: EFECE7/51A291*/79E9D1/CFA58C/6CCDBA.
+- Forest and leather: EEEDE8/283E29*/846632/19261C/9D856D.
+- Ember: 0F0F0F/C54626*/E08C43/ECECEC/671A12.
+- Night and champagne: D8D5CE/090D16/EACC83*/56483B/EABF88.
+
 ### Colorea distribution (55/18/10/8/5/4)
 FFFDFB/FF2E88/FFC142/3B82FF/9B5CFF/2EE6C5, or 171321 as the dark background. In the tool it only rotates with the hue of the chosen color.
 

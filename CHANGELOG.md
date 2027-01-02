@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+- Eight saved palettes of 4 and 5 colors / Ocho paletas guardadas de 4 y 5 colores.
+- New 5 color method: Gradient / Nuevo método de 5 colores: Degradado.
+- "Fix contrast" button, undoable / Botón «Corregir contraste», se puede deshacer.
+- A green box suggests the other background when it solves the warning / Aviso verde cuando el otro fondo lo soluciona.
+- The copied CSS includes the text color / El CSS copiado incluye el color de texto.
+
 ## 1.3.0
 - Darker Fibonacci text for yellow to turquoise hues / Texto Fibonacci más oscuro de amarillo a turquesa.
 - Hues by feeling and ready palettes / Tonos por sensación y paletas listas.
